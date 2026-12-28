@@ -94,12 +94,26 @@
 
     /* ─── 1 · KOPF ─── */
     .kopf { padding: 72px 32px 104px; }
-    .kopf-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: center; }
+    .kopf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 88px; align-items: center; }
     .kopf h1 { font-size: clamp(36px, 4.7vw, 60px); font-weight: 800; line-height: 1.06; }
     .kopf h1 span { color: var(--ink); display: block; }
     .kopf .intro { font-size: 20px; line-height: 1.5; }
     .kopf-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 32px; }
-    .kopf-klein { font-size: 15px; color: var(--muted); }
+    .kopf-punkte { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 24px; font-size: 15px; font-weight: 600; color: var(--t2); }
+    .kopf-punkte li { display: flex; align-items: center; gap: 8px; }
+    .kopf-punkte svg { width: 15px; height: 15px; color: var(--ink); }
+
+    /* Video (hochkant). Platzhalter, bis das Video da ist */
+    .video { position: relative; width: 100%; max-width: 330px; aspect-ratio: 9 / 16; justify-self: end; border-radius: 26px; overflow: hidden;
+      border: 1.5px solid rgba(var(--accent-rgb), .6); box-shadow: var(--glow-strong); color: #FFFFFF; }
+    .video { background: radial-gradient(90% 48% at 50% 26%, rgba(101,200,61,.42), transparent 72%), #0A0A0A; }
+    .video > video { width: 100%; height: 100%; object-fit: cover; }
+    .video > img { position: absolute; left: 50%; top: 10%; width: 56%; height: auto; transform: translateX(-50%); border-radius: 50%; border: 3px solid var(--green); }
+    .video-play { position: absolute; z-index: 1; left: 50%; top: 61%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: var(--on-green); box-shadow: 0 0 0 8px rgba(101,200,61,.28); }
+    .video-play svg { width: 28px; height: 28px; margin-left: 4px; }
+    .video figcaption { position: absolute; z-index: 1; left: 24px; right: 24px; bottom: 24px; }
+    .video strong { display: block; font-family: var(--fh); font-size: 21px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+    .video figcaption span { display: block; margin-top: 8px; font-size: 14px; font-weight: 600; color: #D5D5D5; }
 
     /* Freigabe-Beispiel */
     .mappe { background: var(--bg2); border: 1.5px solid rgba(var(--accent-rgb), .5); border-radius: 24px; box-shadow: var(--glow-strong); overflow: hidden; }
@@ -124,26 +138,23 @@
     .mappe-fuss { min-height: 62px; padding: 16px 24px; font-size: 15px; font-weight: 600; color: var(--t2); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .mappe-fuss button { background: none; border: 0; padding: 6px 0; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; white-space: nowrap; }
 
-    /* ─── 2 · 15-EURO-FRAGE ─── */
-    .rechner { background: var(--band); color: #FFFFFF; }
-    .rechner-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
-    .rechner h2 em { font-style: normal; color: #65C83D; }
-    .rechner .intro { color: var(--band-t2); }
-    .regler { display: grid; gap: 26px; }
-    .regler label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 16px; font-weight: 600; }
-    .regler output { font-family: var(--fh); font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .regler input { width: 100%; height: 28px; margin-top: 6px; accent-color: #65C83D; cursor: pointer; }
-    .ergebnis { margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--band-linie); }
-    .ergebnis b { display: block; font-family: var(--fh); font-weight: 800; font-size: clamp(44px, 6vw, 72px); line-height: 1; letter-spacing: -0.035em; color: #65C83D; font-variant-numeric: tabular-nums; }
-    .ergebnis span { display: block; margin-top: 12px; font-size: 17px; font-weight: 600; }
-    .ergebnis small { display: block; margin-top: 6px; font-size: 14px; color: var(--band-t2); }
+    /* ─── 2 · KENNEN SIE DAS ─── */
+    .alltag { background: var(--band); color: #FFFFFF; }
+    .tag { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px; }
+    .tag li { border-top: 1px solid var(--band-linie); padding-top: 24px; }
+    .tag time { display: block; font-family: var(--fh); font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: #65C83D; font-variant-numeric: tabular-nums; }
+    .tag p { margin-top: 12px; font-size: 17px; line-height: 1.5; color: var(--band-t2); text-wrap: pretty; }
+    .fazit { margin-top: 64px; max-width: 860px; font-family: var(--fh); font-size: clamp(24px, 3vw, 36px); font-weight: 800; line-height: 1.25; letter-spacing: -0.025em; text-wrap: balance; }
+    .fazit em { font-style: normal; color: #65C83D; }
+    .fazit-gut { margin-top: 20px; font-size: 19px; color: var(--band-t2); }
 
     /* ─── 3 · AUFGABEN ─── */
-    .aufgaben { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-    .aufgabe { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 20px; }
-    .aufgabe-icon { width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; background: rgba(var(--accent-rgb), .14); color: var(--ink); }
-    .aufgabe-icon svg { width: 25px; height: 25px; }
-    .aufgabe .sie { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-weight: 600; color: var(--text); }
+    .kacheln { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .kachel { padding: 10px 10px 22px; }
+    .kachel-bild { display: grid; place-items: center; aspect-ratio: 5 / 3; border-radius: 14px; background: radial-gradient(70% 90% at 50% 45%, rgba(var(--accent-rgb), .30), rgba(var(--accent-rgb), .08)); color: var(--ink); }
+    .kachel-bild svg { width: 54px; height: 54px; }
+    .kachel h3 { margin: 18px 12px 6px; font-size: 19px; }
+    .kachel p { margin: 0 12px; font-size: 15px; line-height: 1.5; }
     .nachsatz { margin-top: 34px; font-size: 17px; color: var(--t2); max-width: 680px; }
 
     /* ─── 4 · KUNDENFALL ─── */
@@ -152,29 +163,50 @@
     .fall-zahlen span { display: block; margin-top: 14px; font-family: var(--fh); font-size: clamp(17px, 1.9vw, 22px); font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; }
     .fall-text { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin-top: 40px; }
     .fall-text h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
-    .fall-text p { font-size: 16px; color: var(--t2); }
+    .fall-text ul { list-style: none; display: grid; gap: 10px; font-size: 16px; line-height: 1.5; color: var(--t2); }
+    .fall-text p { margin-bottom: 10px; font-size: 16px; line-height: 1.5; color: var(--t2); }
+    .fall-text > div:first-child li { padding-left: 14px; border-left: 2px solid var(--borders); }
+    .fall-text .card { margin: -26px 0 0; }
+    .fall-text .card h3 { font-size: 19px; }
+    .haken li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .haken svg { width: 22px; height: 22px; margin-top: 1px; padding: 5px; border-radius: 50%; background: var(--green); color: var(--on-green); }
+    .haken.nein svg { background: var(--bg3); color: var(--muted); }
     .fall-fuss { margin-top: 32px; font-size: 14px; color: var(--muted); }
 
     /* ─── 5 · UNTERSCHIED ─── */
     .vergleich { width: 100%; border-collapse: collapse; }
     .vergleich th, .vergleich td { text-align: left; vertical-align: top; padding: 20px 24px; border-bottom: 1px solid var(--border); font-size: 17px; line-height: 1.5; }
     .vergleich thead th { font-family: var(--fh); font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
-    .vergleich tbody th { width: 24%; padding-left: 0; font-weight: 600; color: var(--muted); }
+    .vergleich td, .vergleich th { width: 50%; }
+    .vergleich td svg { display: inline-block; width: 16px; height: 16px; margin-right: 12px; vertical-align: -2px; color: var(--muted); }
+    .vergleich .er svg { color: var(--ink); }
     .vergleich td { color: var(--t2); }
     .vergleich .er { background: rgba(var(--accent-rgb), .10); color: var(--text); font-weight: 600; }
     .vergleich thead .er { border-radius: 18px 18px 0 0; color: var(--ink); }
     .vergleich tbody tr:last-child > * { border-bottom: 0; }
     .vergleich tbody tr:last-child .er { border-radius: 0 0 18px 18px; }
 
-    /* ─── 6 · ABLAUF ─── */
-    .ablauf { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-    .ablauf li { position: relative; padding: 34px 28px 0 0; }
-    .ablauf li::before { content: ""; position: absolute; top: 7px; left: 0; right: 0; height: 2px; background: var(--borders); }
-    .ablauf li::after { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 5px var(--bg2); }
-    .ablauf li:last-child::before { display: none; }
-    .ablauf time { display: block; font-size: 15px; font-weight: 700; color: var(--ink); }
-    .ablauf h3 { margin: 4px 0 8px; font-size: 21px; font-weight: 800; }
-    .ablauf p { font-size: 16px; color: var(--t2); }
+    /* ─── 6 · SCHRITTE ─── */
+    .schritte-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; }
+    .schritte { list-style: none; display: grid; gap: 34px; }
+    .schritte li { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 18px; }
+    .schritte b { font-family: var(--fh); font-size: 50px; font-weight: 800; line-height: .95; letter-spacing: -0.04em; color: var(--ink); }
+    .schritte h3 { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    .schritte p { font-size: 17px; line-height: 1.55; color: var(--t2); }
+
+    /* ─── 6b · PERSON ─── */
+    .ueber { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 72px; align-items: center; }
+    .ueber > img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 26px; border: 1.5px solid rgba(var(--accent-rgb), .5); box-shadow: var(--glow-soft); }
+    .belege { list-style: none; margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+    .belege li { border-top: 2px solid var(--green); padding-top: 18px; }
+    .belege h3 { font-size: 19px; font-weight: 800; margin-bottom: 8px; }
+    .belege p { font-size: 16px; line-height: 1.55; color: var(--t2); }
+
+    /* ─── 8b · PASST / PASST NICHT ─── */
+    .passt { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .passt h3 { margin-bottom: 20px; }
+    .passt ul { list-style: none; display: grid; gap: 14px; font-size: 17px; line-height: 1.5; }
+    .passt .aus { background: transparent; border-color: var(--borders); box-shadow: none; color: var(--t2); }
 
     /* ─── 7 · WARUM KOSTENLOS ─── */
     .warum { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
@@ -202,12 +234,10 @@
     .fragen details p { padding: 0 40px 24px 0; color: var(--t2); }
 
     /* ─── 9 · GESPRÄCH ─── */
-    .gespraech { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 64px; align-items: center; }
-    .person { display: flex; align-items: center; gap: 18px; margin-top: 32px; }
-    .person img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--green); }
-    .person strong { display: block; font-family: var(--fh); font-size: 17px; line-height: 1.3; }
-    .person span { font-size: 15px; color: var(--muted); }
-    .formular { position: relative; padding: 36px; border-radius: 26px; border: 2px solid rgba(var(--accent-rgb), .6); background: var(--bg); box-shadow: var(--glow-strong); min-height: 440px; display: flex; flex-direction: column; }
+    #gespraech { padding-left: 20px; padding-right: 20px; }
+    .gespraech { max-width: 1220px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; padding: 64px 56px; border-radius: 34px; background: var(--green); color: var(--on-green); }
+    .gespraech .intro { color: #14270C; font-weight: 500; }
+    .formular { position: relative; padding: 36px; border-radius: 26px; background: var(--bg2); color: var(--text); min-height: 440px; display: flex; flex-direction: column; }
     .f-oben { display: flex; align-items: center; justify-content: space-between; min-height: 30px; margin-bottom: 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
     .f-oben button { background: none; border: 0; padding: 4px 0; font-weight: 600; color: var(--ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
     .f-balken { height: 6px; border-radius: 99px; background: var(--bg3); overflow: hidden; margin-bottom: 26px; }
@@ -251,14 +281,14 @@
     }
 
     @media (max-width: 980px) {
-      .kopf-grid, .rechner-grid, .warum, .fragen-grid, .gespraech { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+      .kopf-grid, .schritte-grid, .warum, .fragen-grid, .gespraech, .ueber { grid-template-columns: minmax(0, 1fr); gap: 48px; }
       .fragen-grid { gap: 32px; }
       .fall-text { grid-template-columns: 1fr; gap: 26px; }
-      .ablauf { grid-template-columns: 1fr; }
-      .ablauf li { padding: 0 0 34px 40px; }
-      .ablauf li:last-child { padding-bottom: 0; }
-      .ablauf li::before { top: 8px; bottom: -8px; left: 7px; right: auto; width: 2px; height: auto; }
-      .ablauf li::after { top: 6px; }
+      .fall-text .card { margin: 0; }
+      .video { justify-self: center; max-width: 300px; }
+      .tag, .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ueber > img { max-width: 240px; }
+      .gespraech { padding: 48px 36px; }
     }
     @media (max-width: 760px) {
       .s-pad { padding: 76px 20px; }
@@ -270,21 +300,25 @@
       .kopf .intro { font-size: 18px; }
       .kopf-cta .btn { width: 100%; }
       .s-kopf { margin-bottom: 36px; }
-      .aufgaben { grid-template-columns: 1fr; gap: 16px; }
+      .tag { gap: 26px 20px; }
+      .kacheln { gap: 12px; }
+      .passt, .belege { grid-template-columns: 1fr; gap: 16px; }
+      .belege { gap: 26px; }
+      #gespraech { padding-left: 10px; padding-right: 10px; }
+      .gespraech { padding: 40px 14px 14px; border-radius: 26px; gap: 32px; }
+      .gespraech > div { padding: 0 8px; }
       .card { padding: 24px 20px; }
-      .aufgabe { grid-template-columns: 1fr; gap: 14px; }
+      .kachel { padding: 8px 8px 18px; }
+      .kachel h3 { margin: 14px 8px 4px; font-size: 17px; }
+      .kachel p { margin: 0 8px; }
       .mappe-kopf, .mappe-liste li, .mappe-fuss { padding-left: 18px; padding-right: 18px; }
       .m-zeile { gap: 12px; }
       .m-text { margin-left: 0; }
       .m-text .btn { width: 100%; }
       .fall-zahlen { grid-template-columns: 1fr; gap: 30px; }
-      .vergleich thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-      .vergleich, .vergleich tbody, .vergleich tr, .vergleich th, .vergleich td { display: block; width: 100%; }
-      .vergleich tbody th { width: 100%; padding: 22px 0 8px; border: 0; color: var(--text); font-family: var(--fh); font-size: 18px; font-weight: 700; }
-      .vergleich td { padding: 12px 16px; border: 0; font-size: 16px; }
-      .vergleich td::before { content: attr(data-wer); display: block; font-size: 14px; font-weight: 700; color: var(--muted); }
-      .vergleich td.er, .vergleich tbody tr:last-child td.er { border-radius: 14px; }
-      .vergleich td.er::before { color: var(--ink); }
+      .vergleich th, .vergleich td { padding: 14px 12px; font-size: 15px; }
+      .vergleich thead th { font-size: 16px; }
+      .vergleich td svg { display: block; margin: 0 0 6px; }
       .formular { padding: 24px 18px; min-height: 0; }
       .felder { grid-template-columns: 1fr; }
       .wahl { gap: 10px; }
@@ -317,14 +351,104 @@
     <section class="kopf" aria-labelledby="kopfTitel">
       <div class="s-in kopf-grid">
         <div>
-          <h1 id="kopfTitel">Starten Sie 2027 mit Ihrem KI-Mitarbeiter. <span>In 7&nbsp;Tagen im Einsatz.</span></h1>
-          <p class="intro">Einrichtung und Verwaltung sind 3&nbsp;Monate kostenlos. <span class="fest">Sie zahlen nur die Technik.</span></p>
-          <div class="kopf-cta">
-            <a class="btn btn-gruen btn-gross" href="#gespraech">Kennenlerngespräch anfragen</a>
-            <span class="kopf-klein">15 Minuten. Monatlich kündbar.</span>
-          </div>
+          <h1 id="kopfTitel">Starten Sie 2027 mit Ihrem KI-&NoBreak;Mitarbeiter. <span>In 7&nbsp;Tagen im Einsatz.</span></h1>
+          <p class="intro">Er bereitet Mails, Berichte und Angebote vor. Sie geben frei. Einrichtung und Verwaltung sind 3&nbsp;Monate kostenlos, <span class="fest">Sie zahlen nur die Technik.</span></p>
+          <div class="kopf-cta"><a class="btn btn-gruen btn-gross" href="#gespraech">Kennenlerngespräch anfragen</a></div>
+          <ul class="kopf-punkte"><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>15 Minuten</li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Komplett für Sie eingerichtet</li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Monatlich kündbar</li></ul>
         </div>
 
+        <!-- VIDEO EINSETZEN: den Inhalt der figure ersetzen durch:
+             <video src="vsl.mp4" poster="vsl.jpg" controls playsinline preload="none"></video> -->
+        <figure class="video">
+          <img src="../assets/lp/kerem-ulas.jpg" alt="" width="400" height="400">
+          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.500v17l14-8.500z"/></svg></span>
+          <figcaption><strong>So arbeitet Ihr KI-&NoBreak;Mitarbeiter</strong><span>Kerem Ulas · Video folgt</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2 · KENNEN SIE DAS -->
+    <section class="s-pad alltag" aria-labelledby="alltagTitel">
+      <div class="s-in">
+        <div class="s-kopf"><h2 id="alltagTitel">Kennen Sie diesen Tag?</h2></div>
+        <ol class="tag">
+          <li><time>7:10</time><p>26 neue Mails, bevor der erste Termin anfängt.</p></li>
+          <li><time>13:30</time><p>Der Bericht von gestern ist noch nicht geschrieben.</p></li>
+          <li><time>17:45</time><p>Drei Unterlagen müssen heute noch geprüft werden.</p></li>
+          <li><time>21:00</time><p>Zu Hause schreiben Sie das Angebot fertig.</p></li>
+        </ol>
+        <p class="fazit">Diese Aufgaben könnte man für <em>15&nbsp;€ die Stunde</em> abgeben. Trotzdem liegen sie bei Ihnen und Ihren Führungskräften.</p>
+        <p class="fazit-gut">Genau diese Arbeit übernimmt Ihr KI-&NoBreak;Mitarbeiter.</p>
+      </div>
+    </section>
+
+    <!-- 3 · AUFGABEN -->
+    <section class="s-pad" aria-labelledby="aufgabenTitel">
+      <div class="s-in">
+        <div class="s-kopf">
+          <h2 id="aufgabenTitel">Das nimmt er Ihnen ab</h2>
+          <p class="intro">Wir starten mit der Aufgabe, die Sie am meisten Zeit kostet. Raus geht nur, was Sie freigeben.</p>
+        </div>
+        <div class="kacheln">
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></div><h3>Mails</h3><p>Postfach sortiert, Antworten vorbereitet.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></div><h3>Berichte</h3><p>Aus Stichpunkten wird ein Bericht in Ihrer Vorlage.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.7l1.8 1.8 3.2-3.6"/></svg></div><h3>Unterlagen</h3><p>Geprüft, ob etwas fehlt oder nicht passt.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M14.5 8.2c-2.6-1.4-4.8 0-4.8 2.8s2.200 4.200 4.800 2.800M8.500 10.300h3.500M8.500 12h3.500"/></svg></div><h3>Angebote</h3><p>Nach Ihren Preisen vorbereitet.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>Anfragen</h3><p>Eingeordnet und mit Rückfragen beantwortet.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3>Termine</h3><p>Vorgeschlagen, eingetragen, erinnert.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 3v4h-4"/><path d="M12 8v4.500l3 1.500"/></svg></div><h3>Nachfassen</h3><p>Keine Antwort? Er bereitet die nächste Mail vor.</p></article>
+          <article class="card kachel"><div class="kachel-bild" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="9" height="8" rx="1.800"/><rect x="12" y="13" width="9" height="8" rx="1.800"/><path d="M15 6h2.500a1.500 1.500 0 0 1 1.500 1.500V10M9 18H6.500A1.500 1.500 0 0 1 5 16.500V15"/></svg></div><h3>Daten übertragen</h3><p>Von einem Programm ins nächste, ohne Abtippen.</p></article>
+        </div>
+        <p class="nachsatz">Ihr größter Zeitfresser ist ein anderer? Bringen Sie ihn mit ins Gespräch. Wir sagen Ihnen offen, ob ein KI-&NoBreak;Mitarbeiter ihn übernehmen kann.</p>
+      </div>
+    </section>
+
+    <!-- 4 · KUNDENFALL (Name des Unternehmens nie nennen, auch nicht über Ort oder Größe) -->
+    <section class="s-pad band" aria-labelledby="fallTitel">
+      <div class="s-in">
+        <div class="s-kopf"><h2 id="fallTitel">So lief es in einem Pflegeunternehmen</h2></div>
+        <div class="fall-zahlen">
+          <div><b>7 bis 12</b><span>Stunden pro Woche zurück</span></div>
+          <div><b>2</b><span>neue Führungskräfte im Team</span></div>
+        </div>
+        <div class="fall-text">
+          <div><h3>Vorher</h3><p>Das erledigten die Führungskräfte selbst:</p><ul><li>Mails beantworten</li><li>Berichte schreiben</li><li>Verordnungen prüfen</li></ul></div>
+          <div><h3>Lösung</h3><ul><li>Ein KI-&NoBreak;Mitarbeiter übernimmt diese drei Aufgaben.</li><li>Die Führungskräfte prüfen und geben frei.</li></ul></div>
+          <div class="card"><h3>Heute</h3><ul class="haken"><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg><span>7 bis 12 Stunden pro Woche gespart.</span></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg><span>Durch den Mehrwert konnte das Unternehmen sein Team um 2 Führungskräfte verstärken.</span></li></ul></div>
+        </div>
+        <p class="fall-fuss">Den Namen nennen wir nicht. Das ist mit dem Unternehmen so vereinbart.</p>
+      </div>
+    </section>
+
+    <!-- 5 · UNTERSCHIED -->
+    <section class="s-pad" aria-labelledby="unterschiedTitel">
+      <div class="s-in">
+        <div class="s-kopf" style="max-width:940px">
+          <h2 id="unterschiedTitel">ChatGPT wartet auf Ihre Frage. Ihr <span class="fest">KI-&NoBreak;Mitarbeiter</span> arbeitet in Ihren Programmen.</h2>
+        </div>
+        <table class="vergleich">
+          <thead><tr><th scope="col">ChatGPT</th><th scope="col" class="er">Ihr KI-&NoBreak;Mitarbeiter</th></tr></thead>
+          <tbody>
+            <tr><td><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Sie kopieren alles hinein.</td><td class="er"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Er arbeitet direkt in Ihren Programmen.</td></tr>
+            <tr><td><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Sie erklären jedes Mal alles neu.</td><td class="er"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Er kennt Ihre Vorlagen, Regeln und Preise.</td></tr>
+            <tr><td><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Sie müssen daran denken, ihn zu fragen.</td><td class="er"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Er legt los, sobald eine Aufgabe eingeht.</td></tr>
+            <tr><td><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Sie kopieren das Ergebnis zurück.</td><td class="er"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Der Entwurf liegt fertig in Ihrem Programm.</td></tr>
+            <tr><td><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg>Sie kümmern sich selbst um alles.</td><td class="er"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg>Wir richten ihn ein und betreuen ihn.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6 · SCHRITTE -->
+    <section class="s-pad band" aria-labelledby="ablaufTitel">
+      <div class="s-in">
+        <div class="s-kopf"><h2 id="ablaufTitel">In 3 Schritten zu Ihrem KI-&NoBreak;Mitarbeiter</h2></div>
+        <div class="schritte-grid">
+          <ol class="schritte">
+            <li><b aria-hidden="true">1</b><div><h3>Wir lernen uns kennen</h3><p>15 Minuten per Telefon oder Video. Wir finden die Aufgabe, die Sie am meisten Zeit kostet.</p></div></li>
+            <li><b aria-hidden="true">2</b><div><h3>Wir richten ihn ein</h3><p>Wir verbinden Ihre Programme und testen ihn mit echten Beispielen. Das dauert 7 Tage, sobald wir alle Zugänge haben.</p></div></li>
+            <li><b aria-hidden="true">3</b><div><h3>Er arbeitet, Sie geben frei</h3><p>So sieht das aus. Probieren Sie es im Beispiel aus.</p></div></li>
+          </ol>
         <div class="mappe" id="mappe" role="group" aria-label="Beispiel: Aufgaben freigeben">
           <div class="mappe-kopf"><strong>Wartet auf Ihre Freigabe</strong><span>Beispiel zum Ausprobieren</span></div>
           <ul class="mappe-liste">
@@ -343,112 +467,27 @@
           </ul>
           <div class="mappe-fuss"><span id="mappeStand" aria-live="polite">0 von 3 freigegeben</span><button type="button" id="mappeNeu" hidden>Noch einmal</button></div>
         </div>
+        </div>
       </div>
     </section>
 
-    <!-- 2 · 15-EURO-FRAGE -->
-    <section class="s-pad rechner" aria-labelledby="rechnerTitel">
-      <div class="s-in rechner-grid">
+    <!-- 6b · PERSON (keine Kundennamen nennen) -->
+    <section class="s-pad" aria-labelledby="ueberTitel">
+      <div class="s-in ueber">
+        <img src="../assets/lp/kerem-ulas.jpg" alt="Kerem Ulas" width="400" height="400" loading="lazy">
         <div>
-          <h2 id="rechnerTitel">Wie viel Zeit geht in Aufgaben, die man für <em>15&nbsp;€ die Stunde</em> abgeben könnte?</h2>
-          <p class="intro">Postfach, Berichte, Unterlagen. Oft erledigen das die Menschen, die eigentlich führen sollen. Rechnen Sie es für Ihr Unternehmen aus.</p>
+          <h2 id="ueberTitel">Ich bin Kerem Ulas und richte Ihren KI-&NoBreak;Mitarbeiter ein</h2>
+          <p class="intro">Sie sprechen vom ersten Gespräch an mit mir. Daran habe ich zuletzt gearbeitet:</p>
+          <ul class="belege">
+            <li><h3>Pflegeunternehmen</h3><p>Ein KI-&NoBreak;Mitarbeiter beantwortet Mails, schreibt Berichte und prüft Verordnungen. Die Führungskräfte geben frei.</p></li>
+            <li><h3>Immobilien</h3><p>Ich betreue die Werbeanzeigen und habe den Weg danach automatisiert: Exposé verschicken, Telefontermine buchen, Zahlen täglich auswerten.</p></li>
+          </ul>
         </div>
-        <div>
-          <div class="regler">
-            <div><label for="rLeute">Führungskräfte <output id="oLeute" for="rLeute">3</output></label><input type="range" id="rLeute" min="1" max="20" value="3"></div>
-            <div><label for="rStunden">Stunden pro Person und Woche <output id="oStunden" for="rStunden">5</output></label><input type="range" id="rStunden" min="1" max="20" value="5"></div>
-          </div>
-          <div class="ergebnis" aria-live="polite">
-            <b id="eTage">86</b>
-            <span>Arbeitstage im Jahr</span>
-            <small>Gerechnet mit 46 Wochen und 8 Stunden pro Tag. Wie viel davon ein KI-Mitarbeiter übernimmt, klären wir im Gespräch.</small>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3 · AUFGABEN -->
-    <section class="s-pad" aria-labelledby="aufgabenTitel">
-      <div class="s-in">
-        <div class="s-kopf">
-          <h2 id="aufgabenTitel">Das nimmt er Ihnen ab</h2>
-          <p class="intro">Er bereitet alles vor. Raus geht es erst mit Ihrer Freigabe.</p>
-        </div>
-        <div class="aufgaben">
-          <article class="card aufgabe">
-            <span class="aufgabe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg></span>
-            <div><h3>Mails beantworten</h3><p>Er liest den Posteingang, sortiert nach Wichtigkeit und schreibt die Antworten vor.</p><p class="sie">Sie lesen kurz drüber und senden.</p></div>
-          </article>
-          <article class="card aufgabe">
-            <span class="aufgabe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-            <div><h3>Berichte schreiben</h3><p>Aus Notizen, Stichpunkten und Zahlen macht er einen fertigen Bericht in Ihrer Vorlage.</p><p class="sie">Sie prüfen den Inhalt.</p></div>
-          </article>
-          <article class="card aufgabe">
-            <span class="aufgabe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.7l1.8 1.8 3.2-3.6"/></svg></span>
-            <div><h3>Unterlagen prüfen</h3><p>Er schaut, ob Angaben fehlen oder nicht zusammenpassen, und zeigt Ihnen die Stelle.</p><p class="sie">Sie entscheiden, was damit passiert.</p></div>
-          </article>
-          <article class="card aufgabe">
-            <span class="aufgabe-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg></span>
-            <div><h3>Anfragen und Angebote vorbereiten</h3><p>Er sammelt die Angaben aus der Anfrage und legt ein Angebot nach Ihren Preisen an.</p><p class="sie">Sie geben das Angebot frei.</p></div>
-          </article>
-        </div>
-        <p class="nachsatz">Ihr größter Zeitfresser ist ein anderer? Bringen Sie ihn mit ins Gespräch. Wir sagen Ihnen offen, ob ein KI-Mitarbeiter ihn übernehmen kann.</p>
-      </div>
-    </section>
-
-    <!-- 4 · KUNDENFALL (Name des Unternehmens nie nennen, auch nicht über Ort oder Größe) -->
-    <section class="s-pad band" aria-labelledby="fallTitel">
-      <div class="s-in">
-        <div class="s-kopf"><h2 id="fallTitel">So lief es in einem Pflegeunternehmen</h2></div>
-        <div class="fall-zahlen">
-          <div><b>7 bis 12</b><span>Stunden pro Woche zurück</span></div>
-          <div><b>2</b><span>neue Führungskräfte im Team</span></div>
-        </div>
-        <div class="fall-text">
-          <div><h3>Vorher</h3><p>Führungskräfte erledigten Büroarbeit selbst: Mails beantworten, Berichte schreiben, Verordnungen prüfen.</p></div>
-          <div><h3>Lösung</h3><p>Diese Aufgaben übernimmt ein KI-Mitarbeiter. Die Führungskräfte prüfen und geben frei.</p></div>
-          <div><h3>Heute</h3><p>Sie sparen 7 bis 12 Stunden pro Woche. Durch den Mehrwert konnte das Unternehmen sein Team um 2 Führungskräfte verstärken.</p></div>
-        </div>
-        <p class="fall-fuss">Den Namen nennen wir nicht. Das ist mit dem Unternehmen so vereinbart.</p>
-      </div>
-    </section>
-
-    <!-- 5 · UNTERSCHIED -->
-    <section class="s-pad" aria-labelledby="unterschiedTitel">
-      <div class="s-in">
-        <div class="s-kopf">
-          <h2 id="unterschiedTitel">ChatGPT wartet auf Ihre Frage. Ihr <span class="fest">KI-Mitarbeiter</span> arbeitet in Ihren Programmen.</h2>
-        </div>
-        <table class="vergleich">
-          <thead><tr><td></td><th scope="col">ChatGPT im Browser</th><th scope="col" class="er">Ihr KI-Mitarbeiter</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Wer fängt an?</th><td data-wer="ChatGPT im Browser">Sie öffnen ihn und stellen eine Frage.</td><td class="er" data-wer="Ihr KI-Mitarbeiter">Er legt los, sobald eine Aufgabe eingeht.</td></tr>
-            <tr><th scope="row">Was weiß er?</th><td data-wer="ChatGPT im Browser">Das, was Sie ihm hineinkopieren.</td><td class="er" data-wer="Ihr KI-Mitarbeiter">Er kennt Ihre Vorlagen, Regeln und Preise.</td></tr>
-            <tr><th scope="row">Wo landet das Ergebnis?</th><td data-wer="ChatGPT im Browser">Im Chat. Sie kopieren es zurück.</td><td class="er" data-wer="Ihr KI-Mitarbeiter">Als Entwurf in Ihrem Programm.</td></tr>
-            <tr><th scope="row">Wer kümmert sich?</th><td data-wer="ChatGPT im Browser">Sie selbst.</td><td class="er" data-wer="Ihr KI-Mitarbeiter">Wir richten ihn ein und betreuen ihn.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 6 · ABLAUF -->
-    <section class="s-pad band" aria-labelledby="ablaufTitel">
-      <div class="s-in">
-        <div class="s-kopf">
-          <h2 id="ablaufTitel">Vom Gespräch zum Einsatz in 7 Tagen</h2>
-          <p class="intro">Die 7 Tage beginnen, sobald wir alle Zugänge haben.</p>
-        </div>
-        <ol class="ablauf">
-          <li><time>15 Minuten</time><h3>Kennenlernen</h3><p>Wir finden die Aufgabe, die bei Ihnen am meisten Zeit kostet. Sie erfahren alle Kosten.</p></li>
-          <li><time>Ab Tag 1</time><h3>Einrichtung</h3><p>Wir verbinden Ihre Programme. Er lernt Ihre Vorlagen und Regeln.</p></li>
-          <li><time>Vor dem Start</time><h3>Test</h3><p>Er arbeitet an echten Beispielen. Sie prüfen, wir bessern nach.</p></li>
-          <li><time>Nach 7 Tagen</time><h3>Start</h3><p>Er übernimmt die Aufgabe. Wir betreuen ihn weiter.</p></li>
-        </ol>
       </div>
     </section>
 
     <!-- 7 · WARUM KOSTENLOS (freie Plätze: Zahl hier, in den Kästchen und in der Mail zusammen ändern) -->
-    <section class="s-pad" aria-labelledby="warumTitel">
+    <section class="s-pad band" aria-labelledby="warumTitel">
       <div class="s-in warum">
         <div>
           <h2 id="warumTitel">Warum kostenlos?</h2>
@@ -460,10 +499,21 @@
           <ul class="regeln">
             <li><span>Einrichtung</span><b class="null">kostenlos</b></li>
             <li><span>Verwaltung, 3 Monate</span><b class="null">kostenlos</b></li>
-            <li><span>Technik</span><b>zahlen Sie ab dem Start</b></li>
+            <li><span>Technik</span><b>richtet sich nach Ihrer Aufgabe</b></li>
             <li><span>Kündigung</span><b>jeden Monat möglich</b></li>
             <li><span>Unsere Bitte</span><b>Ergebnisse als Referenz</b></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8b · PASST / PASST NICHT -->
+    <section class="s-pad" aria-labelledby="passtTitel">
+      <div class="s-in">
+        <div class="s-kopf"><h2 id="passtTitel">Für wen das passt</h2></div>
+        <div class="passt">
+          <div class="card"><h3>Passt, wenn …</h3><ul class="haken"><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg><span>Sie führen ein Unternehmen oder ein Team.</span></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg><span>Jede Woche gehen Stunden für Mails, Berichte und Verwaltung drauf.</span></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg><span>Sie wollen es fertig eingerichtet bekommen.</span></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7.5 5.5 11 12 3.5"/></svg><span>Wir dürfen Ihre Ergebnisse als Referenz zeigen.</span></li></ul></div>
+          <div class="card aus"><h3>Passt nicht, wenn …</h3><ul class="haken nein"><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg><span>Sie arbeiten allein, ohne Team.</span></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg><span>Sie möchten Ihre KI selbst bauen.</span></li><li><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg><span>Die KI soll ohne Ihre Freigabe entscheiden.</span></li></ul></div>
         </div>
       </div>
     </section>
@@ -473,12 +523,11 @@
       <div class="s-in fragen-grid">
         <h2 id="fragenTitel">Ihre Fragen vor dem Start</h2>
         <div class="fragen">
-          <details open><summary>Was kostet die Technik?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Das hängt von der Aufgabe und der Menge ab. Den Betrag nennen wir Ihnen im Kennenlerngespräch, bevor Sie sich entscheiden.</p></details>
-          <details><summary>Was kostet es ab dem 4. Monat?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Dann ist die Verwaltung nicht mehr kostenlos. Den Preis erfahren Sie schon im ersten Gespräch. Möchten Sie nicht weitermachen, kündigen Sie vorher.</p></details>
-          <details><summary>Was passiert mit unseren Daten?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Vor dem Start legen wir schriftlich fest, auf welche Daten er zugreift und wo sie verarbeitet werden. Er bekommt nur die Zugänge, die er für seine Aufgabe braucht. Dazu schließen wir einen Vertrag zur Auftragsverarbeitung.</p></details>
+          <details open><summary>Was passiert mit unseren Daten?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Vor dem Start legen wir schriftlich fest, auf welche Daten er zugreift und wo sie verarbeitet werden. Er bekommt nur die Zugänge, die er für seine Aufgabe braucht. Dazu schließen wir einen Vertrag zur Auftragsverarbeitung.</p></details>
           <details><summary>Und wenn er einen Fehler macht?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Das kommt vor. Deshalb legt er Ihnen alles als Entwurf vor. Sie ändern oder geben frei. Aus Ihren Korrekturen bessern wir seine Regeln nach.</p></details>
           <details><summary>Wie viel Arbeit haben wir damit?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Sie geben uns die Zugänge und ein paar Beispiele aus Ihrem Alltag. Im Test prüfen Sie seine Entwürfe. Den Rest machen wir.</p></details>
           <details><summary>Läuft das mit unseren Programmen?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Das prüfen wir vor dem Start. Nennen Sie uns im Gespräch die Programme, mit denen Sie arbeiten. Geht eines davon nicht, sagen wir es Ihnen gleich.</p></details>
+          <details><summary>Was kostet es ab dem 4. Monat?<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></summary><p>Dann ist die Verwaltung nicht mehr kostenlos. Den Preis erfahren Sie schon im ersten Gespräch. Möchten Sie nicht weitermachen, kündigen Sie vorher.</p></details>
         </div>
       </div>
     </section>
@@ -489,7 +538,6 @@
         <div>
           <h2 id="gespraechTitel">Lernen wir uns in 15&nbsp;Minuten kennen</h2>
           <p class="intro">Wir zeigen Ihnen, wie Ablauf und Umsetzung in Ihrem Unternehmen aussehen. Per Telefon oder Video, wie es Ihnen lieber ist.</p>
-          <div class="person"><img src="../assets/lp/kerem-ulas.jpg" alt="Kerem Ulas" width="76" height="76" loading="lazy"><div><strong>Kerem Ulas</strong><span>Ihr Ansprechpartner</span></div></div>
         </div>
 
         <form class="formular" id="formular" action="https://formspree.io/f/xwvjoeak" method="POST" novalidate>
@@ -588,14 +636,6 @@
       stand.textContent = '0 von 3 freigegeben'; neu.hidden = true;
       zeilen[0].querySelector('button').focus({ preventScroll: true });
     });
-
-    /* ─── Rechner: Personen × Stunden × 46 Wochen ÷ 8 Stunden ─── */
-    function rechne() {
-      var l = +$('rLeute').value, s = +$('rStunden').value;
-      $('oLeute').textContent = l; $('oStunden').textContent = s;
-      $('eTage').textContent = Math.round(l * s * 46 / 8).toLocaleString('de-DE');
-    }
-    $('rLeute').addEventListener('input', rechne); $('rStunden').addEventListener('input', rechne); rechne();
 
     /* ─── Formular: 3 Fragen, dann Kontakt ─── */
     var form = $('formular'), schritte = [].slice.call(form.querySelectorAll('fieldset')), jetzt = 0;
